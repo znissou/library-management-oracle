@@ -1,0 +1,22 @@
+-- Object-Relational Model Specification
+-- Library Management System
+
+Bibliotheque(id_bibliotheque Int, adresse Varchar)
+
+Adherent(ID_Adherent Int, nom Varchar, prenom Varchar, date_de_naissance Date, refBib REF Bibliotheque, empr Empruntes)
+
+Document(id_document Int, titre Varchar, ref REF Bibliotheque)  [NOT FINAL]
+
+Volume(ID_Volume Int, auteur Varchar) UNDER Document            [NOT FINAL]
+
+Journal(ID_Journal Int, date_parution Date) UNDER Document
+
+Dictionnaire(ID_Dictionnaire Int) UNDER Volume
+
+Bd(ID_BD Int, nom_dessinateur Varchar) UNDER Volume
+
+Livre(ID_livre Int, disponible Boolean) UNDER Volume            [method: empruntable() -> Boolean]
+
+Emprunte(livre REF Livre, date_emprunt Date, date_acquitte Date)
+
+Empruntes IS TABLE OF Emprunte                                  [nested table type]
