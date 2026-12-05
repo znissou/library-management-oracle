@@ -1,0 +1,2 @@
+# GitHub leaves .sql files out of the language bar. These are Oracle PL/SQL.
+*.sql linguist-language=PLSQL linguist-detectable
